@@ -16,27 +16,34 @@ namespace Tzkt.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn)
-                .HasAnnotation("ProductVersion", "2.2.4-servicing-10062")
+                .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn)
+                .HasAnnotation("ProductVersion", "3.0.0-rc1.19456.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             modelBuilder.Entity("Tzkt.Data.Models.ActivationOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("AccountId");
+                    b.Property<int>("AccountId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("Balance");
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -53,17 +60,24 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.AppState", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<string>("Hash");
+                    b.Property<string>("Hash")
+                        .HasColumnType("text");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<string>("Protocol");
+                    b.Property<string>("Protocol")
+                        .HasColumnType("text");
 
-                    b.Property<bool>("Synced");
+                    b.Property<bool>("Synced")
+                        .HasColumnType("boolean");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -81,48 +95,69 @@ namespace Tzkt.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Tzkt.Data.Models.BakerCycle", b =>
+            modelBuilder.Entity("Tzkt.Data.Models.BakingCycle", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<long>("AccusationLostDeposit");
+                    b.Property<long>("AccusationLostDeposit")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("AccusationLostFee");
+                    b.Property<long>("AccusationLostFee")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("AccusationLostReward");
+                    b.Property<long>("AccusationLostReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("AccusationReward");
+                    b.Property<long>("AccusationReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("BakerId");
+                    b.Property<int>("BakerId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("Balance");
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Blocks");
+                    b.Property<int>("Blocks")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("BlocksExtra");
+                    b.Property<int>("BlocksExtra")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("BlocksMissed");
+                    b.Property<int>("BlocksMissed")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("BlocksReward");
+                    b.Property<long>("BlocksReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Cycle");
+                    b.Property<int>("Cycle")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Endorsements");
+                    b.Property<int>("Endorsements")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("EndorsementsMissed");
+                    b.Property<int>("EndorsementsMissed")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("EndorsementsReward");
+                    b.Property<long>("EndorsementsReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("FeesReward");
+                    b.Property<long>("FeesReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("RevelationLostFee");
+                    b.Property<long>("RevelationLostFee")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("RevelationLostReward");
+                    b.Property<long>("RevelationLostReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("RevelationReward");
+                    b.Property<long>("RevelationReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<long>("StakingBalance");
+                    b.Property<long>("StakingBalance")
+                        .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
@@ -134,13 +169,18 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.BakingRight", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("BakerId");
+                    b.Property<int>("BakerId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Priority");
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -152,21 +192,23 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.BalanceSnapshot", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<long>("Balance");
+                    b.Property<int>("AddressId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ContractId");
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("DelegateId");
+                    b.Property<int>("DelegateId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ContractId");
-
-                    b.HasIndex("DelegateId");
 
                     b.ToTable("BalanceSnapshots");
                 });
@@ -174,24 +216,33 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.BallotOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int>("PeriodId");
+                    b.Property<int>("PeriodId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ProposalId");
+                    b.Property<int>("ProposalId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("SenderId");
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
-                    b.Property<int>("Vote");
+                    b.Property<int>("Vote")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -208,33 +259,90 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("BallotOps");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.BaseAddress", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("DelegateId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Operations")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Staked")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Address");
+
+                    b.HasIndex("Address")
+                        .IsUnique();
+
+                    b.HasIndex("DelegateId");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("Staked");
+
+                    b.ToTable("Addresses");
+
+                    b.HasDiscriminator<int>("Type");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.Block", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int?>("BakerId");
+                    b.Property<int?>("BakerId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Hash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Operations");
+                    b.Property<int>("Operations")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("OperationsMask");
+                    b.Property<int>("OperationsMask")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Priority");
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ProtocolId");
+                    b.Property<int>("ProtocolId")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("RevelationId");
+                    b.Property<int?>("RevelationId")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
-                    b.Property<int>("Validations");
+                    b.Property<int>("Validations")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -254,78 +362,30 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("Blocks");
                 });
 
-            modelBuilder.Entity("Tzkt.Data.Models.Contract", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
-
-                    b.Property<string>("Address")
-                        .IsRequired()
-                        .IsFixedLength(true)
-                        .HasMaxLength(36);
-
-                    b.Property<long>("Balance");
-
-                    b.Property<long>("Counter");
-
-                    b.Property<bool>("Delegatable");
-
-                    b.Property<int?>("DelegateId");
-
-                    b.Property<int>("DelegatorsCount");
-
-                    b.Property<long>("Frozen");
-
-                    b.Property<int>("Kind");
-
-                    b.Property<int?>("ManagerId");
-
-                    b.Property<int>("Operations");
-
-                    b.Property<int>("OperationsMask");
-
-                    b.Property<string>("PublicKey")
-                        .HasMaxLength(65);
-
-                    b.Property<bool>("Spendable");
-
-                    b.Property<bool>("Staked");
-
-                    b.Property<long>("StakingBalance");
-
-                    b.HasKey("Id");
-
-                    b.HasAlternateKey("Address");
-
-                    b.HasIndex("Address")
-                        .IsUnique();
-
-                    b.HasIndex("DelegateId");
-
-                    b.HasIndex("Id")
-                        .IsUnique();
-
-                    b.HasIndex("ManagerId");
-
-                    b.ToTable("Contracts");
-                });
-
             modelBuilder.Entity("Tzkt.Data.Models.Cycle", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("ActiveBakers");
+                    b.Property<int>("ActiveBakers")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ActiveDelegators");
+                    b.Property<int>("ActiveDelegators")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Index");
+                    b.Property<int>("Index")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Snapshot");
+                    b.Property<int>("Snapshot")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("TotalBalances");
+                    b.Property<long>("TotalBalances")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("TotalRolls");
+                    b.Property<int>("TotalRolls")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -335,30 +395,42 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.DelegationOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("Counter");
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("DelegateId");
+                    b.Property<int?>("DelegateId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("Fee");
+                    b.Property<long>("Fee")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("Nonce");
+                    b.Property<int?>("Nonce")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int?>("ParentId");
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("SenderId");
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<byte>("Status");
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -378,15 +450,21 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.DelegatorSnapshot", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("BakerId");
+                    b.Property<int>("BakerId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("Balance");
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Cycle");
+                    b.Property<int>("Cycle")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("DelegatorId");
+                    b.Property<int>("DelegatorId")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -400,26 +478,36 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.DoubleBakingOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("AccusedLevel");
+                    b.Property<int>("AccusedLevel")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("AccuserId");
+                    b.Property<int>("AccuserId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("AccuserReward");
+                    b.Property<long>("AccuserReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("OffenderId");
+                    b.Property<int>("OffenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("OffenderLoss");
+                    b.Property<long>("OffenderLoss")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -437,26 +525,36 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.DoubleEndorsingOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("AccusedLevel");
+                    b.Property<int>("AccusedLevel")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("AccuserId");
+                    b.Property<int>("AccuserId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("AccuserReward");
+                    b.Property<long>("AccuserReward")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("OffenderId");
+                    b.Property<int>("OffenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("OffenderLoss");
+                    b.Property<long>("OffenderLoss")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -474,22 +572,30 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.EndorsementOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("DelegateId");
+                    b.Property<int>("DelegateId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<long>("Reward");
+                    b.Property<long>("Reward")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Slots");
+                    b.Property<int>("Slots")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -505,13 +611,18 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.EndorsingRight", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("BakerId");
+                    b.Property<int>("BakerId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Slots");
+                    b.Property<int>("Slots")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -523,20 +634,27 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.NonceRevelationOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("BakerId");
+                    b.Property<int>("BakerId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int>("RevelationLevel");
+                    b.Property<int>("RevelationLevel")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -554,42 +672,60 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.OriginationOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<long>("Balance");
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("ContractId");
+                    b.Property<int>("ContractId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Counter");
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
 
-                    b.Property<bool>("Delegatable");
+                    b.Property<bool>("Delegatable")
+                        .HasColumnType("boolean");
 
-                    b.Property<int?>("DelegateId");
+                    b.Property<int?>("DelegateId")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("Fee");
+                    b.Property<long>("Fee")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ManagerId");
+                    b.Property<int>("ManagerId")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("Nonce");
+                    b.Property<int?>("Nonce")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int?>("ParentId");
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("SenderId");
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<bool>("Spendable");
+                    b.Property<bool>("Spendable")
+                        .HasColumnType("boolean");
 
-                    b.Property<byte>("Status");
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
 
-                    b.Property<long>("StorageFee");
+                    b.Property<long>("StorageFee")
+                        .HasColumnType("bigint");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -614,23 +750,32 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.Proposal", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int?>("ExplorationPeriodId");
+                    b.Property<int?>("ExplorationPeriodId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Hash")
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int>("InitiatorId");
+                    b.Property<int>("InitiatorId")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("PromotionPeriodId");
+                    b.Property<int?>("PromotionPeriodId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ProposalPeriodId");
+                    b.Property<int>("ProposalPeriodId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Status");
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("TestingPeriodId");
+                    b.Property<int?>("TestingPeriodId")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -656,22 +801,30 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.ProposalOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int>("PeriodId");
+                    b.Property<int>("PeriodId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ProposalId");
+                    b.Property<int>("ProposalId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("SenderId");
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -691,11 +844,15 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.Protocol", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<string>("Hash");
+                    b.Property<string>("Hash")
+                        .HasColumnType("text");
 
-                    b.Property<int>("Weight");
+                    b.Property<int>("Weight")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -705,32 +862,44 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.RevealOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("Counter");
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("Fee");
+                    b.Property<long>("Fee")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("Nonce");
+                    b.Property<int?>("Nonce")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int?>("ParentId");
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("PublicKey")
                         .IsRequired()
+                        .HasColumnType("character varying(65)")
                         .HasMaxLength(65);
 
-                    b.Property<int>("SenderId");
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<byte>("Status");
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -748,36 +917,51 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.TransactionOperation", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<long>("Amount");
+                    b.Property<long>("Amount")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Counter");
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
 
-                    b.Property<long>("Fee");
+                    b.Property<long>("Fee")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int?>("Nonce");
+                    b.Property<int?>("Nonce")
+                        .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
                         .IsRequired()
+                        .HasColumnType("character(51)")
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
-                    b.Property<int?>("ParentId");
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("SenderId");
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
 
-                    b.Property<byte>("Status");
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
 
-                    b.Property<long>("StorageFee");
+                    b.Property<long>("StorageFee")
+                        .HasColumnType("bigint");
 
-                    b.Property<bool>("TargetAllocated");
+                    b.Property<bool>("TargetAllocated")
+                        .HasColumnType("boolean");
 
-                    b.Property<int>("TargetId");
+                    b.Property<int>("TargetId")
+                        .HasColumnType("integer");
 
-                    b.Property<DateTime>("Timestamp");
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
@@ -797,11 +981,15 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.VotingEpoch", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("Level");
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Progress");
+                    b.Property<int>("Progress")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -814,15 +1002,21 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.VotingPeriod", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
-                    b.Property<int>("EndLevel");
+                    b.Property<int>("EndLevel")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("EpochId");
+                    b.Property<int>("EpochId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Kind");
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("StartLevel");
+                    b.Property<int>("StartLevel")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -836,23 +1030,67 @@ namespace Tzkt.Data.Migrations
                     b.HasDiscriminator<int>("Kind");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.Account", b =>
+                {
+                    b.HasBaseType("Tzkt.Data.Models.BaseAddress");
+
+                    b.Property<long>("Counter")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("PublicKey")
+                        .HasColumnType("character varying(65)")
+                        .HasMaxLength(65);
+
+                    b.HasDiscriminator().HasValue(0);
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.Contract", b =>
+                {
+                    b.HasBaseType("Tzkt.Data.Models.BaseAddress");
+
+                    b.Property<bool>("Delegatable")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("ManagerId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("OriginatorId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Spendable")
+                        .HasColumnType("boolean");
+
+                    b.HasIndex("ManagerId");
+
+                    b.HasIndex("OriginatorId");
+
+                    b.HasDiscriminator().HasValue(2);
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.ExplorationPeriod", b =>
                 {
                     b.HasBaseType("Tzkt.Data.Models.VotingPeriod");
 
-                    b.Property<int>("Abstainings");
+                    b.Property<int>("Abstainings")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Approvals");
+                    b.Property<int>("Approvals")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Participation");
+                    b.Property<int>("Participation")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("ProposalId");
+                    b.Property<int>("ProposalId")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Quorum");
+                    b.Property<int>("Quorum")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("Refusals");
+                    b.Property<int>("Refusals")
+                        .HasColumnType("integer");
 
-                    b.Property<int>("TotalStake");
+                    b.Property<int>("TotalStake")
+                        .HasColumnType("integer");
 
                     b.HasDiscriminator().HasValue(1);
                 });
@@ -862,25 +1100,32 @@ namespace Tzkt.Data.Migrations
                     b.HasBaseType("Tzkt.Data.Models.VotingPeriod");
 
                     b.Property<int>("Abstainings")
-                        .HasColumnName("PromotionPeriod_Abstainings");
+                        .HasColumnName("PromotionPeriod_Abstainings")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Approvals")
-                        .HasColumnName("PromotionPeriod_Approvals");
+                        .HasColumnName("PromotionPeriod_Approvals")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Participation")
-                        .HasColumnName("PromotionPeriod_Participation");
+                        .HasColumnName("PromotionPeriod_Participation")
+                        .HasColumnType("integer");
 
                     b.Property<int>("ProposalId")
-                        .HasColumnName("PromotionPeriod_ProposalId");
+                        .HasColumnName("PromotionPeriod_ProposalId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Quorum")
-                        .HasColumnName("PromotionPeriod_Quorum");
+                        .HasColumnName("PromotionPeriod_Quorum")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Refusals")
-                        .HasColumnName("PromotionPeriod_Refusals");
+                        .HasColumnName("PromotionPeriod_Refusals")
+                        .HasColumnType("integer");
 
                     b.Property<int>("TotalStake")
-                        .HasColumnName("PromotionPeriod_TotalStake");
+                        .HasColumnName("PromotionPeriod_TotalStake")
+                        .HasColumnType("integer");
 
                     b.HasDiscriminator().HasValue(3);
                 });
@@ -897,52 +1142,76 @@ namespace Tzkt.Data.Migrations
                     b.HasBaseType("Tzkt.Data.Models.VotingPeriod");
 
                     b.Property<int>("ProposalId")
-                        .HasColumnName("TestingPeriod_ProposalId");
+                        .HasColumnName("TestingPeriod_ProposalId")
+                        .HasColumnType("integer");
 
                     b.HasDiscriminator().HasValue(2);
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.Delegate", b =>
+                {
+                    b.HasBaseType("Tzkt.Data.Models.Account");
+
+                    b.Property<int>("ActivationLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("DeactivationLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Delegators")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("FrozenDeposits")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("FrozenFees")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("FrozenRewards")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("StakingBalance")
+                        .HasColumnType("bigint");
+
+                    b.HasIndex("ActivationLevel");
+
+                    b.HasIndex("DeactivationLevel");
+
+                    b.HasDiscriminator().HasValue(1);
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.ActivationOperation", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Account")
+                    b.HasOne("Tzkt.Data.Models.Account", "Account")
                         .WithOne("Activation")
                         .HasForeignKey("Tzkt.Data.Models.ActivationOperation", "AccountId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.Block", "Block")
                         .WithMany("Activations")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
-            modelBuilder.Entity("Tzkt.Data.Models.BakerCycle", b =>
+            modelBuilder.Entity("Tzkt.Data.Models.BakingCycle", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Baker")
-                        .WithMany()
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Baker")
+                        .WithMany("BakingCycles")
                         .HasForeignKey("BakerId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.BakingRight", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Baker")
-                        .WithMany()
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Baker")
+                        .WithMany("BakingRights")
                         .HasForeignKey("BakerId")
-                        .OnDelete(DeleteBehavior.Cascade);
-                });
-
-            modelBuilder.Entity("Tzkt.Data.Models.BalanceSnapshot", b =>
-                {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Contract")
-                        .WithMany()
-                        .HasForeignKey("ContractId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("Tzkt.Data.Models.Contract", "Delegate")
-                        .WithMany()
-                        .HasForeignKey("DelegateId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.BallotOperation", b =>
@@ -951,34 +1220,46 @@ namespace Tzkt.Data.Migrations
                         .WithMany("Ballots")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.VotingPeriod", "Period")
                         .WithMany("Ballots")
                         .HasForeignKey("PeriodId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.Proposal", "Proposal")
                         .WithMany("Ballots")
                         .HasForeignKey("ProposalId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Sender")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Sender")
                         .WithMany("Ballots")
                         .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.BaseAddress", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Delegate")
+                        .WithMany("DelegatedAddresses")
+                        .HasForeignKey("DelegateId");
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.Block", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Baker")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Baker")
                         .WithMany("BakedBlocks")
                         .HasForeignKey("BakerId");
 
                     b.HasOne("Tzkt.Data.Models.Protocol", "Protocol")
                         .WithMany("Blocks")
                         .HasForeignKey("ProtocolId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.NonceRevelationOperation", "Revelation")
                         .WithOne("RevelationBlock")
@@ -986,124 +1267,128 @@ namespace Tzkt.Data.Migrations
                         .HasPrincipalKey("Tzkt.Data.Models.NonceRevelationOperation", "RevelationLevel");
                 });
 
-            modelBuilder.Entity("Tzkt.Data.Models.Contract", b =>
-                {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Delegate")
-                        .WithMany("DelegatedContracts")
-                        .HasForeignKey("DelegateId");
-
-                    b.HasOne("Tzkt.Data.Models.Contract", "Manager")
-                        .WithMany("OriginatedContracts")
-                        .HasForeignKey("ManagerId");
-                });
-
             modelBuilder.Entity("Tzkt.Data.Models.DelegationOperation", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Delegate")
-                        .WithMany("IncomingDelegations")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Delegate")
+                        .WithMany("ReceivedDelegations")
                         .HasForeignKey("DelegateId");
 
                     b.HasOne("Tzkt.Data.Models.Block", "Block")
                         .WithMany("Delegations")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.TransactionOperation", "Parent")
                         .WithMany("InternalDelegations")
                         .HasForeignKey("ParentId");
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Sender")
-                        .WithMany("Delegations")
+                    b.HasOne("Tzkt.Data.Models.BaseAddress", "Sender")
+                        .WithMany("SentDelegations")
                         .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.DelegatorSnapshot", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Baker")
-                        .WithMany()
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Baker")
+                        .WithMany("DelegatorsSnapshots")
                         .HasForeignKey("BakerId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Delegator")
-                        .WithMany()
+                    b.HasOne("Tzkt.Data.Models.BaseAddress", "Delegator")
+                        .WithMany("BalanceSnapshots")
                         .HasForeignKey("DelegatorId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.DoubleBakingOperation", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Accuser")
-                        .WithMany("DoubleBakingAccusations")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Accuser")
+                        .WithMany("SentDoubleBakingAccusations")
                         .HasForeignKey("AccuserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.Block", "Block")
                         .WithMany("DoubleBakings")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Offender")
-                        .WithMany("DoubleBakings")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Offender")
+                        .WithMany("ReceivedDoubleBakingAccusations")
                         .HasForeignKey("OffenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.DoubleEndorsingOperation", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Accuser")
-                        .WithMany("DoubleEndorsingAccusations")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Accuser")
+                        .WithMany("SentDoubleEndorsingAccusations")
                         .HasForeignKey("AccuserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.Block", "Block")
                         .WithMany("DoubleEndorsings")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Offender")
-                        .WithMany("DoubleEndorsings")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Offender")
+                        .WithMany("ReceivedDoubleEndorsingAccusations")
                         .HasForeignKey("OffenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.EndorsementOperation", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Delegate")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Delegate")
                         .WithMany("Endorsements")
                         .HasForeignKey("DelegateId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.Block", "Block")
                         .WithMany("Endorsements")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.EndorsingRight", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Baker")
-                        .WithMany()
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Baker")
+                        .WithMany("EndorsingRights")
                         .HasForeignKey("BakerId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.NonceRevelationOperation", b =>
                 {
-                    b.HasOne("Tzkt.Data.Models.Contract", "Baker")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Baker")
                         .WithMany("Revelations")
                         .HasForeignKey("BakerId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.Block", "Block")
                         .WithMany("Revelations")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.OriginationOperation", b =>
@@ -1111,9 +1396,10 @@ namespace Tzkt.Data.Migrations
                     b.HasOne("Tzkt.Data.Models.Contract", "Contract")
                         .WithOne("Origination")
                         .HasForeignKey("Tzkt.Data.Models.OriginationOperation", "ContractId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Delegate")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Delegate")
                         .WithMany("DelegatedOriginations")
                         .HasForeignKey("DelegateId");
 
@@ -1121,21 +1407,24 @@ namespace Tzkt.Data.Migrations
                         .WithMany("Originations")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Manager")
+                    b.HasOne("Tzkt.Data.Models.Account", "Manager")
                         .WithMany("ManagedOriginations")
                         .HasForeignKey("ManagerId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.TransactionOperation", "Parent")
                         .WithMany("InternalOriginations")
                         .HasForeignKey("ParentId");
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Sender")
-                        .WithMany("Originations")
+                    b.HasOne("Tzkt.Data.Models.BaseAddress", "Sender")
+                        .WithMany("SentOriginations")
                         .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.Proposal", b =>
@@ -1144,10 +1433,11 @@ namespace Tzkt.Data.Migrations
                         .WithOne("Proposal")
                         .HasForeignKey("Tzkt.Data.Models.Proposal", "ExplorationPeriodId");
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Initiator")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Initiator")
                         .WithMany("PushedProposals")
                         .HasForeignKey("InitiatorId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.PromotionPeriod", "PromotionPeriod")
                         .WithOne("Proposal")
@@ -1156,7 +1446,8 @@ namespace Tzkt.Data.Migrations
                     b.HasOne("Tzkt.Data.Models.ProposalPeriod", "ProposalPeriod")
                         .WithMany("Candidates")
                         .HasForeignKey("ProposalPeriodId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.TestingPeriod", "TestingPeriod")
                         .WithOne("Proposal")
@@ -1169,22 +1460,26 @@ namespace Tzkt.Data.Migrations
                         .WithMany("Proposals")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.VotingPeriod", "Period")
                         .WithMany("Proposals")
                         .HasForeignKey("PeriodId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.Proposal", "Proposal")
                         .WithMany("Proposals")
                         .HasForeignKey("ProposalId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Sender")
+                    b.HasOne("Tzkt.Data.Models.Delegate", "Sender")
                         .WithMany("Proposals")
                         .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.RevealOperation", b =>
@@ -1193,16 +1488,18 @@ namespace Tzkt.Data.Migrations
                         .WithMany("Reveals")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.TransactionOperation", "Parent")
                         .WithMany("InternalReveals")
                         .HasForeignKey("ParentId");
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Sender")
+                    b.HasOne("Tzkt.Data.Models.BaseAddress", "Sender")
                         .WithMany("Reveals")
                         .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.TransactionOperation", b =>
@@ -1211,21 +1508,24 @@ namespace Tzkt.Data.Migrations
                         .WithMany("Transactions")
                         .HasForeignKey("Level")
                         .HasPrincipalKey("Level")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Tzkt.Data.Models.TransactionOperation", "Parent")
                         .WithMany("InternalTransactions")
                         .HasForeignKey("ParentId");
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Sender")
-                        .WithMany("OutgoingTransactions")
+                    b.HasOne("Tzkt.Data.Models.BaseAddress", "Sender")
+                        .WithMany("SentTransactions")
                         .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("Tzkt.Data.Models.Contract", "Target")
-                        .WithMany("IncomingTransactions")
+                    b.HasOne("Tzkt.Data.Models.BaseAddress", "Target")
+                        .WithMany("ReceivedTransactions")
                         .HasForeignKey("TargetId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.VotingPeriod", b =>
@@ -1233,7 +1533,34 @@ namespace Tzkt.Data.Migrations
                     b.HasOne("Tzkt.Data.Models.VotingEpoch", "Epoch")
                         .WithMany("Periods")
                         .HasForeignKey("EpochId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.Contract", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Account", "Manager")
+                        .WithMany("ManagedContracts")
+                        .HasForeignKey("ManagerId");
+
+                    b.HasOne("Tzkt.Data.Models.BaseAddress", "Originator")
+                        .WithMany("OriginatedContracts")
+                        .HasForeignKey("OriginatorId");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.Delegate", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "ActivationBlock")
+                        .WithMany("ActivatedDelegates")
+                        .HasForeignKey("ActivationLevel")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Block", "DeactivationBlock")
+                        .WithMany("DeactivatedDelegates")
+                        .HasForeignKey("DeactivationLevel")
+                        .HasPrincipalKey("Level");
                 });
 #pragma warning restore 612, 618
         }
