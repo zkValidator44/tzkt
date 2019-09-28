@@ -17,7 +17,7 @@ namespace Tzkt.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn)
-                .HasAnnotation("ProductVersion", "3.0.0-rc1.19456.14")
+                .HasAnnotation("ProductVersion", "3.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             modelBuilder.Entity("Tzkt.Data.Models.Account", b =>
@@ -273,6 +273,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("Level")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("Nonce")
+                        .HasColumnType("integer");
+
                     b.Property<string>("OpHash")
                         .IsRequired()
                         .HasColumnType("character(51)")
@@ -519,6 +522,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("ManagerId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("Nonce")
                         .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
@@ -769,7 +775,13 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("GasUsed")
                         .HasColumnType("integer");
 
+                    b.Property<byte?>("InternalOperations")
+                        .HasColumnType("smallint");
+
                     b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("Nonce")
                         .HasColumnType("integer");
 
                     b.Property<string>("OpHash")
@@ -795,9 +807,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("StorageUsed")
                         .HasColumnType("integer");
-
-                    b.Property<bool>("TargetAllocated")
-                        .HasColumnType("boolean");
 
                     b.Property<int>("TargetId")
                         .HasColumnType("integer");
