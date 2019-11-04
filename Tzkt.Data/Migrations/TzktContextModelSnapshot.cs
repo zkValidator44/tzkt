@@ -617,6 +617,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("InitiatorId")
                         .HasColumnType("integer");
 
+                    b.Property<int>("Likes")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("PromotionPeriodId")
                         .HasColumnType("integer");
 
