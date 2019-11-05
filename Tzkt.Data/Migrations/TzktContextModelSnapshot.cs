@@ -959,6 +959,34 @@ namespace Tzkt.Data.Migrations
                     b.HasDiscriminator<int>("Kind");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.VotingSnapshot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<int>("DelegateId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PeriodId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Rolls")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("PeriodId", "DelegateId");
+
+                    b.ToTable("VotingSnapshots");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.Contract", b =>
                 {
                     b.HasBaseType("Tzkt.Data.Models.Account");
@@ -1394,6 +1422,15 @@ namespace Tzkt.Data.Migrations
                     b.HasOne("Tzkt.Data.Models.VotingEpoch", "Epoch")
                         .WithMany("Periods")
                         .HasForeignKey("EpochId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.VotingSnapshot", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.VotingPeriod", "Period")
+                        .WithMany("Snapshots")
+                        .HasForeignKey("PeriodId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
