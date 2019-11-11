@@ -997,6 +997,9 @@ namespace Tzkt.Data.Migrations
                 {
                     b.HasBaseType("Tzkt.Data.Models.Account");
 
+                    b.Property<byte>("Kind")
+                        .HasColumnType("smallint");
+
                     b.Property<int?>("ManagerId")
                         .HasColumnType("integer");
 
@@ -1013,6 +1016,9 @@ namespace Tzkt.Data.Migrations
             modelBuilder.Entity("Tzkt.Data.Models.User", b =>
                 {
                     b.HasBaseType("Tzkt.Data.Models.Account");
+
+                    b.Property<bool?>("AirDrop")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("PublicKey")
                         .HasColumnType("character varying(55)")
