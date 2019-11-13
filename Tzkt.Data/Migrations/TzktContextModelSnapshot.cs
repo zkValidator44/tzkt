@@ -1003,6 +1003,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int?>("ManagerId")
                         .HasColumnType("integer");
 
+                    b.Property<bool?>("Spendable")
+                        .HasColumnType("boolean");
+
                     b.Property<int?>("WeirdDelegateId")
                         .HasColumnType("integer");
 
