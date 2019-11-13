@@ -739,6 +739,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("EndorsersPerBlock")
                         .HasColumnType("integer");
 
+                    b.Property<int>("FirstLevel")
+                        .HasColumnType("integer");
+
                     b.Property<int>("HardBlockGasLimit")
                         .HasColumnType("integer");
 
@@ -754,6 +757,9 @@ namespace Tzkt.Data.Migrations
                         .IsFixedLength(true)
                         .HasMaxLength(51);
 
+                    b.Property<int>("LastLevel")
+                        .HasColumnType("integer");
+
                     b.Property<int>("OriginationSize")
                         .HasColumnType("integer");
 
@@ -768,9 +774,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<long>("TokensPerRoll")
                         .HasColumnType("bigint");
-
-                    b.Property<int>("Weight")
-                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
