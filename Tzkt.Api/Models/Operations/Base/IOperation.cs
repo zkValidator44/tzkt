@@ -10,5 +10,11 @@ namespace Tzkt.Api.Models
         int Id { get; }
 
         string Type { get; }
+
+        int Level { get; }
+
+        DateTime Timestamp { get; }
+
+        string Hash { get; }
     }
 }
