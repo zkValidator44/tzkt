@@ -7,9 +7,9 @@ namespace Tzkt.Api.Models
 {
     public interface IOperation
     {
-        int Id { get; }
-
         string Type { get; }
+
+        int Id { get; }
 
         int Level { get; }
 

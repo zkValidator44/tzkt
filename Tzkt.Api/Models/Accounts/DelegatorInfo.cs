@@ -7,6 +7,8 @@ namespace Tzkt.Api.Models
 {
     public class DelegatorInfo
     {
+        public string Type { get; set; }
+
         public string Alias { get; set; }
 
         public string Address { get; set; }
