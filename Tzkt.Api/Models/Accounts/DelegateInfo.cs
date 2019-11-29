@@ -13,12 +13,5 @@ namespace Tzkt.Api.Models
         public string Address { get; set; }
 
         public bool Active { get; set; }
-
-        public DelegateInfo(Alias delegat, bool staked)
-        {
-            Active = staked;
-            Alias = delegat.Name;
-            Address = delegat.Address;
-        }
     }
 }
