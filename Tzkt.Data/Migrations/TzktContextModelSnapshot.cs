@@ -142,6 +142,12 @@ namespace Tzkt.Data.Migrations
                     b.Property<string>("Hash")
                         .HasColumnType("text");
 
+                    b.Property<int>("KnownHead")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("LastSync")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<int>("Level")
                         .HasColumnType("integer");
 
@@ -153,9 +159,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<string>("Protocol")
                         .HasColumnType("text");
-
-                    b.Property<bool>("Synced")
-                        .HasColumnType("boolean");
 
                     b.Property<DateTime>("Timestamp")
                         .HasColumnType("timestamp without time zone");
@@ -170,11 +173,12 @@ namespace Tzkt.Data.Migrations
                             Id = -1,
                             GlobalCounter = 0,
                             Hash = "",
+                            KnownHead = 0,
+                            LastSync = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Level = -1,
                             ManagerCounter = 0,
                             NextProtocol = "",
                             Protocol = "",
-                            Synced = false,
                             Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
