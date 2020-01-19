@@ -1162,6 +1162,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("character varying(55)")
                         .HasMaxLength(55);
 
+                    b.Property<bool>("Revealed")
+                        .HasColumnType("boolean");
+
                     b.HasDiscriminator().HasValue((byte)0);
                 });
 
