@@ -1007,6 +1007,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int?>("OriginalSenderId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Parameters")
+                        .HasColumnType("text");
+
                     b.Property<int?>("ResetDeactivation")
                         .HasColumnType("integer");
 
