@@ -87,6 +87,10 @@ namespace Tzkt.Data.Migrations
                     b.HasIndex("Id")
                         .IsUnique();
 
+                    b.HasIndex("Staked");
+
+                    b.HasIndex("Type");
+
                     b.ToTable("Accounts");
 
                     b.HasDiscriminator<byte>("Type");
@@ -1156,6 +1160,12 @@ namespace Tzkt.Data.Migrations
                     b.HasIndex("ManagerId");
 
                     b.HasIndex("WeirdDelegateId");
+
+                    b.HasIndex("Type", "Kind")
+                        .HasFilter("\"Type\" = 2");
+
+                    b.HasIndex("Type", "Staked")
+                        .HasFilter("\"Type\" = 1");
 
                     b.HasDiscriminator().HasValue((byte)2);
                 });
