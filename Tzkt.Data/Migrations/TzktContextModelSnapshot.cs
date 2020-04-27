@@ -753,9 +753,6 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("InitiatorId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Upvotes")
-                        .HasColumnType("integer");
-
                     b.Property<int?>("PromotionPeriodId")
                         .HasColumnType("integer");
 
@@ -766,6 +763,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int?>("TestingPeriodId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Upvotes")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -1017,6 +1017,32 @@ namespace Tzkt.Data.Migrations
                     b.HasIndex("Level");
 
                     b.ToTable("RevelationPenaltyOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SnapshotBalance", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("DelegateId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.ToTable("SnapshotBalances");
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.TransactionOperation", b =>
