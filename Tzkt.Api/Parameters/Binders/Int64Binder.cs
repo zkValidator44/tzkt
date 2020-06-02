@@ -40,15 +40,6 @@ namespace Tzkt.Api
             if (!bindingContext.TryGetInt64List($"{model}.ni", ref hasValue, out var ni))
                 return Task.CompletedTask;
 
-            if (!bindingContext.TryGetString($"{model}.eqx", ref hasValue, out var eqx))
-                return Task.CompletedTask;
-
-            if (!bindingContext.TryGetString($"{model}.nex", ref hasValue, out var nex))
-                return Task.CompletedTask;
-
-            if (!bindingContext.TryGetBool($"{model}.null", ref hasValue, out var isNull))
-                return Task.CompletedTask;
-
             if (!hasValue)
             {
                 bindingContext.Result = ModelBindingResult.Success(null);
@@ -64,10 +55,7 @@ namespace Tzkt.Api
                 Lt = lt,
                 Le = le,
                 In = @in,
-                Ni = ni,
-                Eqx = eqx,
-                Nex = nex,
-                Null = isNull
+                Ni = ni
             });
 
             return Task.CompletedTask;
