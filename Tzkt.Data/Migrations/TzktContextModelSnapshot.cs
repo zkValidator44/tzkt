@@ -212,6 +212,18 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("ProtocolsCount")
                         .HasColumnType("integer");
 
+                    b.Property<double>("QuoteBtc")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("QuoteEur")
+                        .HasColumnType("double precision");
+
+                    b.Property<int>("QuoteLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<double>("QuoteUsd")
+                        .HasColumnType("double precision");
+
                     b.Property<int>("RevealOpsCount")
                         .HasColumnType("integer");
 
@@ -256,6 +268,10 @@ namespace Tzkt.Data.Migrations
                             ProposalsCount = 0,
                             Protocol = "",
                             ProtocolsCount = 0,
+                            QuoteBtc = 0.0,
+                            QuoteEur = 0.0,
+                            QuoteLevel = -1,
+                            QuoteUsd = 0.0,
                             RevealOpsCount = 0,
                             RevelationPenaltyOpsCount = 0,
                             Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1251,6 +1267,36 @@ namespace Tzkt.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Protocols");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.Quote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<double>("Btc")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("Eur")
+                        .HasColumnType("double precision");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<double>("Usd")
+                        .HasColumnType("double precision");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level")
+                        .IsUnique();
+
+                    b.ToTable("Quotes");
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.RevealOperation", b =>
