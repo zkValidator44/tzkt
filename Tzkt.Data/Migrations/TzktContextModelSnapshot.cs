@@ -17,7 +17,7 @@ namespace Tzkt.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn)
-                .HasAnnotation("ProductVersion", "3.1.3")
+                .HasAnnotation("ProductVersion", "3.1.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             modelBuilder.Entity("Tzkt.Data.Models.Account", b =>
@@ -155,6 +155,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("BlocksCount")
                         .HasColumnType("integer");
 
+                    b.Property<int>("CommitmentsCount")
+                        .HasColumnType("integer");
+
                     b.Property<int>("CyclesCount")
                         .HasColumnType("integer");
 
@@ -215,7 +218,16 @@ namespace Tzkt.Data.Migrations
                     b.Property<double>("QuoteBtc")
                         .HasColumnType("double precision");
 
+                    b.Property<double>("QuoteCny")
+                        .HasColumnType("double precision");
+
                     b.Property<double>("QuoteEur")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("QuoteJpy")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("QuoteKrw")
                         .HasColumnType("double precision");
 
                     b.Property<int>("QuoteLevel")
@@ -249,6 +261,7 @@ namespace Tzkt.Data.Migrations
                             ActivationOpsCount = 0,
                             BallotOpsCount = 0,
                             BlocksCount = 0,
+                            CommitmentsCount = 0,
                             CyclesCount = 0,
                             DelegationOpsCount = 0,
                             DoubleBakingOpsCount = 0,
@@ -269,7 +282,10 @@ namespace Tzkt.Data.Migrations
                             Protocol = "",
                             ProtocolsCount = 0,
                             QuoteBtc = 0.0,
+                            QuoteCny = 0.0,
                             QuoteEur = 0.0,
+                            QuoteJpy = 0.0,
+                            QuoteKrw = 0.0,
                             QuoteLevel = -1,
                             QuoteUsd = 0.0,
                             RevealOpsCount = 0,
@@ -591,6 +607,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("Validations")
                         .HasColumnType("integer");
 
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
                     b.HasKey("Id");
 
                     b.HasIndex("BakerId");
@@ -607,6 +626,39 @@ namespace Tzkt.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Blocks");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.Commitment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<int?>("AccountId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("character(37)")
+                        .IsFixedLength(true)
+                        .HasMaxLength(37);
+
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("Level")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Address")
+                        .IsUnique();
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.ToTable("Commitments");
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.Cycle", b =>
@@ -664,6 +716,9 @@ namespace Tzkt.Data.Migrations
                         .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
                     b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Amount")
                         .HasColumnType("bigint");
 
                     b.Property<long>("BakerFee")
@@ -1279,7 +1334,16 @@ namespace Tzkt.Data.Migrations
                     b.Property<double>("Btc")
                         .HasColumnType("double precision");
 
+                    b.Property<double>("Cny")
+                        .HasColumnType("double precision");
+
                     b.Property<double>("Eur")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("Jpy")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("Krw")
                         .HasColumnType("double precision");
 
                     b.Property<int>("Level")
@@ -1420,6 +1484,59 @@ namespace Tzkt.Data.Migrations
                     b.HasIndex("Level");
 
                     b.ToTable("SnapshotBalances");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.Statistics", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<int?>("Cycle")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("Date")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("TotalActivated")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TotalBootstrapped")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TotalBurned")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TotalCommitments")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TotalCreated")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TotalFrozen")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TotalVested")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Cycle")
+                        .IsUnique()
+                        .HasFilter("\"Cycle\" IS NOT NULL");
+
+                    b.HasIndex("Date")
+                        .IsUnique()
+                        .HasFilter("\"Date\" IS NOT NULL");
+
+                    b.HasIndex("Level")
+                        .IsUnique();
+
+                    b.ToTable("Statistics");
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.TransactionOperation", b =>
@@ -1766,6 +1883,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer");
 
                     b.Property<long>("StakingBalance")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Version")
                         .HasColumnType("bigint");
 
                     b.HasDiscriminator().HasValue((byte)1);
