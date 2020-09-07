@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Tzkt.Sync.Protocols.Initiator
@@ -44,20 +45,36 @@ namespace Tzkt.Sync.Protocols.Initiator
         [JsonPropertyName("origination_burn")]
         public int OriginationBurn { get; set; }
 
+        [JsonPropertyName("origination_size")]
+        public int OriginationSize { get; set; }
+
         [JsonPropertyName("block_security_deposit")]
         public long BlockDeposit { get; set; }
 
         [JsonPropertyName("block_reward")]
         public long BlockReward { get; set; }
 
+        [JsonPropertyName("baking_reward_per_endorsement")]
+        public List<long> BlockRewardList { get; set; }
+
         [JsonPropertyName("endorsement_security_deposit")]
         public long EndorsementDeposit { get; set; }
 
         [JsonPropertyName("endorsement_reward")]
-        public long EndorsementReward { get; set; }
+        public JsonElement EndorsementRewardRaw { get; set; }
 
         [JsonPropertyName("cost_per_byte")]
         public int ByteCost { get; set; }
+
+        [JsonIgnore]
+        public long EndorsementReward => EndorsementRewardRaw.ValueKind != JsonValueKind.Array 
+            ? JsonSerializer.Deserialize<long>(EndorsementRewardRaw.GetRawText(), SerializerOptions.Default)
+            : 0;
+
+        [JsonIgnore]
+        public List<long> EndorsementRewardList => EndorsementRewardRaw.ValueKind == JsonValueKind.Array
+            ? JsonSerializer.Deserialize<List<long>>(EndorsementRewardRaw.GetRawText(), SerializerOptions.Default)
+            : null;
 
         #region validation
         public bool IsValidFormat() =>
