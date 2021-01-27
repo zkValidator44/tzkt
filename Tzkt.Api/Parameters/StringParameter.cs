@@ -59,22 +59,6 @@ namespace Tzkt.Api
         public List<string> Ni { get; set; }
 
         /// <summary>
-        /// **Equal to another field** filter mode. \
-        /// Specify a field name to get items where the specified fields are equal.
-        /// 
-        /// Example: `?hash.eqx=predecessor`.
-        /// </summary>
-        public string Eqx { get; set; }
-
-        /// <summary>
-        /// **Not equal to another field** filter mode. \
-        /// Specify a field name to get items where the specified fields are not equal.
-        /// 
-        /// Example: `?hash.nex=predecessor`.
-        /// </summary>
-        public string Nex { get; set; }
-
-        /// <summary>
         /// **Is null** filter mode. \
         /// Use this mode to get items where the specified field is null or not.
         /// 
