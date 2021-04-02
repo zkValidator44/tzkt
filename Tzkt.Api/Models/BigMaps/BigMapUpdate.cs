@@ -5,7 +5,7 @@ namespace Tzkt.Api.Models
     public class BigMapUpdate
     {
         /// <summary>
-        /// Internal ID that can be used for pagination
+        /// Internal Id, can be used for pagination
         /// </summary>
         public int Id { get; set; }
 
