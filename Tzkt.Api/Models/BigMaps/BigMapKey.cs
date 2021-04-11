@@ -8,7 +8,7 @@
         public int Id { get; set; }
 
         /// <summary>
-        /// Bigmap key status: `true` - active, `false` - removed
+        /// Bigmap key status (`true` - active, `false` - removed)
         /// </summary>
         public bool Active { get; set; }
 
