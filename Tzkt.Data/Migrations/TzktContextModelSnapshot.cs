@@ -90,7 +90,7 @@ namespace Tzkt.Data.Migrations
                         .IsUnique();
 
                     b.HasIndex("Metadata")
-                        .HasMethod("GIN")
+                        .HasMethod("gin")
                         .HasOperators(new[] { "jsonb_path_ops" });
 
                     b.HasIndex("Staked");
@@ -699,6 +699,14 @@ namespace Tzkt.Data.Migrations
 
                     b.HasIndex("Id")
                         .IsUnique();
+
+                    b.HasIndex("JsonKey")
+                        .HasMethod("gin")
+                        .HasOperators(new[] { "jsonb_path_ops" });
+
+                    b.HasIndex("JsonValue")
+                        .HasMethod("gin")
+                        .HasOperators(new[] { "jsonb_path_ops" });
 
                     b.HasIndex("LastLevel");
 
@@ -2022,6 +2030,10 @@ namespace Tzkt.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("InitiatorId");
+
+                    b.HasIndex("JsonParameters")
+                        .HasMethod("gin")
+                        .HasOperators(new[] { "jsonb_path_ops" });
 
                     b.HasIndex("Level");
 
