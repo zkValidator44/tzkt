@@ -16,7 +16,7 @@ namespace Tzkt.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Relational:MaxIdentifierLength", 63)
-                .HasAnnotation("ProductVersion", "5.0.4")
+                .HasAnnotation("ProductVersion", "5.0.5")
                 .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
             modelBuilder.Entity("Tzkt.Data.Models.Account", b =>
@@ -1746,6 +1746,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer")
                         .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
+                    b.Property<int>("CodeHash")
+                        .HasColumnType("integer");
+
                     b.Property<byte[]>("CodeSchema")
                         .HasColumnType("bytea");
 
@@ -1766,6 +1769,9 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<byte[]>("StorageSchema")
                         .HasColumnType("bytea");
+
+                    b.Property<int>("TypeHash")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -2169,6 +2175,9 @@ namespace Tzkt.Data.Migrations
                 {
                     b.HasBaseType("Tzkt.Data.Models.Account");
 
+                    b.Property<int>("CodeHash")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("CreatorId")
                         .HasColumnType("integer");
 
@@ -2181,15 +2190,22 @@ namespace Tzkt.Data.Migrations
                     b.Property<bool?>("Spendable")
                         .HasColumnType("boolean");
 
+                    b.Property<int>("TypeHash")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("Tzips")
                         .HasColumnType("integer");
 
                     b.Property<int?>("WeirdDelegateId")
                         .HasColumnType("integer");
 
+                    b.HasIndex("CodeHash");
+
                     b.HasIndex("CreatorId");
 
                     b.HasIndex("ManagerId");
+
+                    b.HasIndex("TypeHash");
 
                     b.HasIndex("WeirdDelegateId");
 
