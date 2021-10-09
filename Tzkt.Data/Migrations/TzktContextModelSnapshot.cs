@@ -179,6 +179,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("CommitmentsCount")
                         .HasColumnType("integer");
 
+                    b.Property<int>("ConstantsCount")
+                        .HasColumnType("integer");
+
                     b.Property<int>("Cycle")
                         .HasColumnType("integer");
 
@@ -269,6 +272,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<double>("QuoteUsd")
                         .HasColumnType("double precision");
 
+                    b.Property<int>("RegisterConstantOpsCount")
+                        .HasColumnType("integer");
+
                     b.Property<int>("RevealOpsCount")
                         .HasColumnType("integer");
 
@@ -310,6 +316,7 @@ namespace Tzkt.Data.Migrations
                             BigMapUpdateCounter = 0,
                             BlocksCount = 0,
                             CommitmentsCount = 0,
+                            ConstantsCount = 0,
                             Cycle = -1,
                             CyclesCount = 0,
                             DelegationOpsCount = 0,
@@ -339,6 +346,7 @@ namespace Tzkt.Data.Migrations
                             QuoteKrw = 0.0,
                             QuoteLevel = -1,
                             QuoteUsd = 0.0,
+                            RegisterConstantOpsCount = 0,
                             RevealOpsCount = 0,
                             RevelationPenaltyOpsCount = 0,
                             ScriptCounter = 0,
@@ -1692,6 +1700,83 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("Quotes");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.RegisterConstantOperation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(54)
+                        .HasColumnType("character varying(54)");
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Metadata")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("OpHash")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("Refs")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<byte[]>("Value")
+                        .HasColumnType("bytea");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Address")
+                        .IsUnique()
+                        .HasFilter("\"Address\" is not null");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("RegisterConstantOps");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.RevealOperation", b =>
                 {
                     b.Property<int>("Id")
@@ -1825,6 +1910,9 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("TypeHash")
                         .HasColumnType("integer");
+
+                    b.Property<byte[][]>("Views")
+                        .HasColumnType("bytea[]");
 
                     b.HasKey("Id");
 
@@ -2246,10 +2334,10 @@ namespace Tzkt.Data.Migrations
                     b.Property<bool?>("Spendable")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("TypeHash")
+                    b.Property<int>("Tags")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("Tzips")
+                    b.Property<int>("TypeHash")
                         .HasColumnType("integer");
 
                     b.Property<int?>("WeirdDelegateId")
@@ -2281,6 +2369,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<string>("PublicKey")
                         .HasMaxLength(55)
                         .HasColumnType("character varying(55)");
+
+                    b.Property<int>("RegisterConstantsCount")
+                        .HasColumnType("integer");
 
                     b.Property<bool>("Revealed")
                         .HasColumnType("boolean");
@@ -2703,6 +2794,26 @@ namespace Tzkt.Data.Migrations
                     b.Navigation("Sender");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.RegisterConstantOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("RegisterConstants")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.RevealOperation", b =>
                 {
                     b.HasOne("Tzkt.Data.Models.Block", "Block")
@@ -2832,6 +2943,8 @@ namespace Tzkt.Data.Migrations
                     b.Navigation("Originations");
 
                     b.Navigation("Proposals");
+
+                    b.Navigation("RegisterConstants");
 
                     b.Navigation("Reveals");
 
