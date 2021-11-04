@@ -16,7 +16,7 @@ namespace Tzkt.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Relational:MaxIdentifierLength", 63)
-                .HasAnnotation("ProductVersion", "5.0.6")
+                .HasAnnotation("ProductVersion", "5.0.8")
                 .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
 
             modelBuilder.Entity("Tzkt.Data.Models.Account", b =>
@@ -254,6 +254,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<double>("QuoteEur")
                         .HasColumnType("double precision");
 
+                    b.Property<double>("QuoteGbp")
+                        .HasColumnType("double precision");
+
                     b.Property<double>("QuoteJpy")
                         .HasColumnType("double precision");
 
@@ -331,6 +334,7 @@ namespace Tzkt.Data.Migrations
                             QuoteCny = 0.0,
                             QuoteEth = 0.0,
                             QuoteEur = 0.0,
+                            QuoteGbp = 0.0,
                             QuoteJpy = 0.0,
                             QuoteKrw = 0.0,
                             QuoteLevel = -1,
@@ -1660,6 +1664,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("double precision");
 
                     b.Property<double>("Eur")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("Gbp")
                         .HasColumnType("double precision");
 
                     b.Property<double>("Jpy")
