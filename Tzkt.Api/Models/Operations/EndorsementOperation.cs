@@ -37,12 +37,12 @@ namespace Tzkt.Api.Models
         public string Hash { get; set; }
 
         /// <summary>
-        /// Information about the baker (delegate) who sent the operation
+        /// Information about the baker who sent the operation
         /// </summary>
         public Alias Delegate { get; set; }
 
         /// <summary>
-        /// Number of assigned endorsement slots (out of 32) to the baker (delegate) who sent the operation
+        /// Number of assigned endorsement slots to the baker who sent the operation
         /// </summary>
         public int Slots { get; set; }
 
@@ -52,7 +52,7 @@ namespace Tzkt.Api.Models
         public long Deposit { get; set; }
 
         /// <summary>
-        /// Reward of the baker (delegate) for the operation
+        /// Reward of the baker for the operation
         /// </summary>
         public long Rewards { get; set; }
 
