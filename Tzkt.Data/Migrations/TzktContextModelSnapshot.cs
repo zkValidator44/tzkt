@@ -3664,6 +3664,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int?>("ProposalsCount")
                         .HasColumnType("integer");
 
+                    b.Property<bool?>("SingleWinner")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
