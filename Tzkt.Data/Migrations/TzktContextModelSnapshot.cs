@@ -52,6 +52,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("DelegationsCount")
                         .HasColumnType("integer");
 
+                    b.Property<int>("DrainDelegateCount")
+                        .HasColumnType("integer");
+
                     b.Property<int>("FirstLevel")
                         .HasColumnType("integer");
 
@@ -120,6 +123,9 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<byte>("Type")
                         .HasColumnType("smallint");
+
+                    b.Property<int>("UpdateConsensusKeyCount")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -242,6 +248,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("DoublePreendorsingOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("DrainDelegateOpsCount")
                         .HasColumnType("integer");
 
                     b.Property<int>("EndorsementOpsCount")
@@ -394,6 +403,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("TxRollupSubmitBatchOpsCount")
                         .HasColumnType("integer");
 
+                    b.Property<int>("UpdateConsensusKeyOpsCount")
+                        .HasColumnType("integer");
+
                     b.Property<int>("VdfRevelationOpsCount")
                         .HasColumnType("integer");
 
@@ -427,6 +439,7 @@ namespace Tzkt.Data.Migrations
                             DoubleBakingOpsCount = 0,
                             DoubleEndorsingOpsCount = 0,
                             DoublePreendorsingOpsCount = 0,
+                            DrainDelegateOpsCount = 0,
                             EndorsementOpsCount = 0,
                             EndorsingRewardOpsCount = 0,
                             EventCounter = 0,
@@ -476,6 +489,7 @@ namespace Tzkt.Data.Migrations
                             TxRollupRemoveCommitmentOpsCount = 0,
                             TxRollupReturnBondOpsCount = 0,
                             TxRollupSubmitBatchOpsCount = 0,
+                            UpdateConsensusKeyOpsCount = 0,
                             VdfRevelationOpsCount = 0,
                             VotingEpoch = -1,
                             VotingPeriod = -1
@@ -912,8 +926,8 @@ namespace Tzkt.Data.Migrations
                     b.Property<string>("Metadata")
                         .HasColumnType("jsonb");
 
-                    b.Property<int>("Operations")
-                        .HasColumnType("integer");
+                    b.Property<long>("Operations")
+                        .HasColumnType("bigint");
 
                     b.Property<int>("PayloadRound")
                         .HasColumnType("integer");
@@ -1381,6 +1395,55 @@ namespace Tzkt.Data.Migrations
                     b.HasIndex("OpHash");
 
                     b.ToTable("DoublePreendorsingOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.DrainDelegateOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<long>("Amount")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("BlockBakerId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("DrainedBakerId")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Fee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength(true);
+
+                    b.Property<int>("TargetId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BlockBakerId");
+
+                    b.HasIndex("DrainedBakerId");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("TargetId");
+
+                    b.ToTable("DrainDelegateOps");
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.EndorsementOperation", b =>
@@ -2014,9 +2077,6 @@ namespace Tzkt.Data.Migrations
                         .IsFixedLength(true);
 
                     b.Property<int>("LBSubsidy")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("LBSunsetLevel")
                         .HasColumnType("integer");
 
                     b.Property<int>("LBToggleThreshold")
@@ -3571,6 +3631,78 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("TxRollupSubmitBatchOps");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.UpdateConsensusKeyOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+
+                    b.Property<int>("ActivationCycle")
+                        .HasColumnType("integer");
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength(true);
+
+                    b.Property<string>("PublicKey")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PublicKeyHash")
+                        .HasColumnType("text");
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("UpdateConsensusKeyOps");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.VdfRevelationOperation", b =>
                 {
                     b.Property<long>("Id")
@@ -4120,6 +4252,18 @@ namespace Tzkt.Data.Migrations
                     b.Navigation("Offender");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.DrainDelegateOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("DrainDelegateOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.EndorsementOperation", b =>
                 {
                     b.HasOne("Tzkt.Data.Models.Delegate", "Delegate")
@@ -4622,6 +4766,26 @@ namespace Tzkt.Data.Migrations
                     b.Navigation("Sender");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.UpdateConsensusKeyOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("UpdateConsensusKeyOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.VdfRevelationOperation", b =>
                 {
                     b.HasOne("Tzkt.Data.Models.Delegate", "Baker")
@@ -4688,6 +4852,8 @@ namespace Tzkt.Data.Migrations
 
                     b.Navigation("DoublePreendorsings");
 
+                    b.Navigation("DrainDelegateOps");
+
                     b.Navigation("Endorsements");
 
                     b.Navigation("IncreasePaidStorageOps");
@@ -4729,6 +4895,8 @@ namespace Tzkt.Data.Migrations
                     b.Navigation("TxRollupReturnBondOps");
 
                     b.Navigation("TxRollupSubmitBatchOps");
+
+                    b.Navigation("UpdateConsensusKeyOps");
 
                     b.Navigation("VdfRevelationOps");
                 });
