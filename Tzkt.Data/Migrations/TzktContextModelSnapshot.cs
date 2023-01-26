@@ -18,7 +18,7 @@ namespace Tzkt.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.0")
+                .HasAnnotation("ProductVersion", "7.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -59,6 +59,9 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("DrainDelegateCount")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Extras")
+                        .HasColumnType("jsonb");
 
                     b.Property<int>("FirstLevel")
                         .HasColumnType("integer");
@@ -138,6 +141,11 @@ namespace Tzkt.Data.Migrations
                         .IsUnique();
 
                     b.HasIndex("DelegateId");
+
+                    b.HasIndex("Extras");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Extras"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Extras"), new[] { "jsonb_path_ops" });
 
                     b.HasIndex("FirstLevel");
 
@@ -281,6 +289,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("EventsCount")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Extras")
+                        .HasColumnType("jsonb");
+
                     b.Property<string>("Hash")
                         .HasColumnType("text");
 
@@ -298,9 +309,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("ManagerCounter")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Metadata")
-                        .HasColumnType("jsonb");
 
                     b.Property<int>("MigrationOpsCount")
                         .HasColumnType("integer");
@@ -931,6 +939,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("Events")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Extras")
+                        .HasColumnType("jsonb");
+
                     b.Property<long>("Fees")
                         .HasColumnType("bigint");
 
@@ -948,9 +959,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("Level")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Metadata")
-                        .HasColumnType("jsonb");
 
                     b.Property<long>("Operations")
                         .HasColumnType("bigint");
@@ -1319,6 +1327,9 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<string>("Owner")
                         .HasColumnType("text");
+
+                    b.Property<bool>("Reverse")
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
@@ -1982,6 +1993,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("Epoch")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Extras")
+                        .HasColumnType("jsonb");
+
                     b.Property<int>("FirstPeriod")
                         .HasColumnType("integer");
 
@@ -1995,9 +2009,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("LastPeriod")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Metadata")
-                        .HasColumnType("jsonb");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer");
@@ -2140,6 +2151,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("EndorsersPerBlock")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Extras")
+                        .HasColumnType("jsonb");
+
                     b.Property<int>("FirstCycle")
                         .HasColumnType("integer");
 
@@ -2184,9 +2198,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("MaxSlashingPeriod")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Metadata")
-                        .HasColumnType("jsonb");
 
                     b.Property<int>("MinParticipationDenominator")
                         .HasColumnType("integer");
@@ -2299,6 +2310,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<string>("Errors")
                         .HasColumnType("text");
 
+                    b.Property<string>("Extras")
+                        .HasColumnType("jsonb");
+
                     b.Property<int>("GasLimit")
                         .HasColumnType("integer");
 
@@ -2307,9 +2321,6 @@ namespace Tzkt.Data.Migrations
 
                     b.Property<int>("Level")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Metadata")
-                        .HasColumnType("jsonb");
 
                     b.Property<string>("OpHash")
                         .HasColumnType("text");
@@ -2613,14 +2624,14 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("BlocksCount")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Extras")
+                        .HasColumnType("jsonb");
+
                     b.Property<int>("FirstLevel")
                         .HasColumnType("integer");
 
                     b.Property<int>("LastLevel")
                         .HasColumnType("integer");
-
-                    b.Property<string>("Metadata")
-                        .HasColumnType("jsonb");
 
                     b.Property<string>("ShortHash")
                         .IsRequired()
