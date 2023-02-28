@@ -18,7 +18,7 @@ namespace Tzkt.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.1")
+                .HasAnnotation("ProductVersion", "7.0.3")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -30,6 +30,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ActiveRefutationGamesCount")
+                        .HasColumnType("integer");
 
                     b.Property<int>("ActiveTokensCount")
                         .HasColumnType("integer");
@@ -81,6 +84,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("OriginationsCount")
                         .HasColumnType("integer");
 
+                    b.Property<int>("RefutationGamesCount")
+                        .HasColumnType("integer");
+
                     b.Property<int>("RevealsCount")
                         .HasColumnType("integer");
 
@@ -88,6 +94,33 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<int>("RollupsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupAddMessagesCount")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("SmartRollupBonds")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("SmartRollupCementCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupExecuteCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupOriginateCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupPublishCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupRecoverBondCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupRefuteCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupsCount")
                         .HasColumnType("integer");
 
                     b.Property<bool>("Staked")
@@ -295,6 +328,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<string>("Hash")
                         .HasColumnType("text");
 
+                    b.Property<int>("InboxMessageCounter")
+                        .HasColumnType("integer");
+
                     b.Property<int>("IncreasePaidStorageOpsCount")
                         .HasColumnType("integer");
 
@@ -367,6 +403,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<double>("QuoteUsd")
                         .HasColumnType("double precision");
 
+                    b.Property<int>("RefutationGameCounter")
+                        .HasColumnType("integer");
+
                     b.Property<int>("RegisterConstantOpsCount")
                         .HasColumnType("integer");
 
@@ -380,6 +419,30 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("SetDepositsLimitOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupAddMessagesOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupCementOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupCommitmentCounter")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupExecuteOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupOriginateOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupPublishOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupRecoverBondOpsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupRefuteOpsCount")
                         .HasColumnType("integer");
 
                     b.Property<int>("StorageCounter")
@@ -470,6 +533,7 @@ namespace Tzkt.Data.Migrations
                             EventCounter = 0,
                             EventsCount = 0,
                             Hash = "",
+                            InboxMessageCounter = 0,
                             IncreasePaidStorageOpsCount = 0,
                             KnownHead = 0,
                             LastSync = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -494,11 +558,20 @@ namespace Tzkt.Data.Migrations
                             QuoteKrw = 0.0,
                             QuoteLevel = -1,
                             QuoteUsd = 0.0,
+                            RefutationGameCounter = 0,
                             RegisterConstantOpsCount = 0,
                             RevealOpsCount = 0,
                             RevelationPenaltyOpsCount = 0,
                             ScriptCounter = 0,
                             SetDepositsLimitOpsCount = 0,
+                            SmartRollupAddMessagesOpsCount = 0,
+                            SmartRollupCementOpsCount = 0,
+                            SmartRollupCommitmentCounter = 0,
+                            SmartRollupExecuteOpsCount = 0,
+                            SmartRollupOriginateOpsCount = 0,
+                            SmartRollupPublishOpsCount = 0,
+                            SmartRollupRecoverBondOpsCount = 0,
+                            SmartRollupRefuteOpsCount = 0,
                             StorageCounter = 0,
                             Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             TokenBalancesCount = 0,
@@ -1639,6 +1712,40 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("FreezerUpdates");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.InboxMessage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<long?>("OperationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<byte[]>("Payload")
+                        .HasColumnType("bytea");
+
+                    b.Property<int?>("PredecessorLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OperationId");
+
+                    b.HasIndex("Type");
+
+                    b.ToTable("InboxMessages");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.IncreasePaidStorageOperation", b =>
                 {
                     b.Property<long>("Id")
@@ -2286,6 +2393,69 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("Quotes");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.RefutationGame", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FirstLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("InitiatorCommitmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("InitiatorId")
+                        .HasColumnType("integer");
+
+                    b.Property<long?>("InitiatorLoss")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("InitiatorReward")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("LastLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("LastMoveId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("OpponentCommitmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("OpponentId")
+                        .HasColumnType("integer");
+
+                    b.Property<long?>("OpponentLoss")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("OpponentReward")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FirstLevel");
+
+                    b.HasIndex("InitiatorCommitmentId");
+
+                    b.HasIndex("InitiatorId");
+
+                    b.HasIndex("LastLevel");
+
+                    b.HasIndex("OpponentCommitmentId");
+
+                    b.HasIndex("OpponentId");
+
+                    b.HasIndex("SmartRollupId");
+
+                    b.ToTable("RefutationGames");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.RegisterConstantOperation", b =>
                 {
                     b.Property<long>("Id")
@@ -2576,6 +2746,608 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("SetDepositsLimitOps");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupAddMessagesOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MessagesCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength();
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("SmartRollupAddMessagesOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupCementOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("CommitmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength();
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("SmartRollupCementOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupCommitment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ActiveStakers")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FirstLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Hash")
+                        .HasColumnType("text");
+
+                    b.Property<int>("InboxLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("InitiatorId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("LastLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("PredecessorId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Stakers")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("State")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Successors")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Ticks")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Hash");
+
+                    b.HasIndex("InboxLevel");
+
+                    b.HasIndex("LastLevel");
+
+                    b.HasIndex("PredecessorId");
+
+                    b.HasIndex("SmartRollupId");
+
+                    b.HasIndex("Hash", "SmartRollupId");
+
+                    b.ToTable("SmartRollupCommitments");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupExecuteOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("CommitmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength();
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommitmentId");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("SmartRollupId");
+
+                    b.ToTable("SmartRollupExecuteOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupOriginateOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("GenesisCommitment")
+                        .HasColumnType("text");
+
+                    b.Property<byte[]>("Kernel")
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength();
+
+                    b.Property<byte[]>("OriginationProof")
+                        .HasColumnType("bytea");
+
+                    b.Property<byte[]>("ParameterType")
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("PvmKind")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("SmartRollupId");
+
+                    b.ToTable("SmartRollupOriginateOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupPublishOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Bond")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("BondStatus")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("CommitmentId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Flags")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength();
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommitmentId");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("SmartRollupId");
+
+                    b.HasIndex("SmartRollupId", "BondStatus", "SenderId")
+                        .HasFilter("\"BondStatus\" IS NOT NULL");
+
+                    b.ToTable("SmartRollupPublishOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupRecoverBondOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Bond")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength();
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("StakerId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("SmartRollupId");
+
+                    b.HasIndex("StakerId");
+
+                    b.ToTable("SmartRollupRecoverBondOps");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupRefuteOperation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AllocationFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BakerFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Counter")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Errors")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GameStatus")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Move")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OpHash")
+                        .IsRequired()
+                        .HasMaxLength(51)
+                        .HasColumnType("character(51)")
+                        .IsFixedLength();
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("SmartRollupId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<long?>("StorageFee")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageLimit")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StorageUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("Level");
+
+                    b.HasIndex("OpHash");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("SmartRollupId");
+
+                    b.ToTable("SmartRollupRefuteOps");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.SnapshotBalance", b =>
                 {
                     b.Property<int>("Id")
@@ -2683,6 +3455,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<long>("TotalRollupBonds")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TotalSmartRollupBonds")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
@@ -4070,6 +4845,47 @@ namespace Tzkt.Data.Migrations
                     b.HasDiscriminator().HasValue((byte)4);
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollup", b =>
+                {
+                    b.HasBaseType("Tzkt.Data.Models.Account");
+
+                    b.Property<int>("CementedCommitments")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CreatorId")
+                        .ValueGeneratedOnUpdateSometimes()
+                        .HasColumnType("integer")
+                        .HasColumnName("CreatorId");
+
+                    b.Property<int>("ExecutedCommitments")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("GenesisCommitment")
+                        .HasColumnType("text");
+
+                    b.Property<int>("InboxLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("LastCommitment")
+                        .HasColumnType("text");
+
+                    b.Property<int>("OrphanCommitments")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PendingCommitments")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PvmKind")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RefutedCommitments")
+                        .HasColumnType("integer");
+
+                    b.HasIndex("CreatorId");
+
+                    b.HasDiscriminator().HasValue((byte)5);
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.User", b =>
                 {
                     b.HasBaseType("Tzkt.Data.Models.Account");
@@ -4679,6 +5495,146 @@ namespace Tzkt.Data.Migrations
                     b.Navigation("Sender");
                 });
 
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupAddMessagesOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("SmartRollupAddMessagesOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupCementOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("SmartRollupCementOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupExecuteOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("SmartRollupExecuteOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupOriginateOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("SmartRollupOriginateOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupPublishOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("SmartRollupPublishOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupRecoverBondOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("SmartRollupRecoverBondOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Tzkt.Data.Models.SmartRollupRefuteOperation", b =>
+                {
+                    b.HasOne("Tzkt.Data.Models.Block", "Block")
+                        .WithMany("SmartRollupRefuteOps")
+                        .HasForeignKey("Level")
+                        .HasPrincipalKey("Level")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Tzkt.Data.Models.Account", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Block");
+
+                    b.Navigation("Sender");
+                });
+
             modelBuilder.Entity("Tzkt.Data.Models.TransactionOperation", b =>
                 {
                     b.HasOne("Tzkt.Data.Models.Account", "Initiator")
@@ -5006,6 +5962,20 @@ namespace Tzkt.Data.Migrations
                     b.Navigation("Revelations");
 
                     b.Navigation("SetDepositsLimits");
+
+                    b.Navigation("SmartRollupAddMessagesOps");
+
+                    b.Navigation("SmartRollupCementOps");
+
+                    b.Navigation("SmartRollupExecuteOps");
+
+                    b.Navigation("SmartRollupOriginateOps");
+
+                    b.Navigation("SmartRollupPublishOps");
+
+                    b.Navigation("SmartRollupRecoverBondOps");
+
+                    b.Navigation("SmartRollupRefuteOps");
 
                     b.Navigation("Transactions");
 
