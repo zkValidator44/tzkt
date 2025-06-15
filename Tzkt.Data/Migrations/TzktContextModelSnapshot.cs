@@ -175,7 +175,7 @@ namespace Tzkt.Data.Migrations
                     b.Property<byte>("Type")
                         .HasColumnType("smallint");
 
-                    b.Property<int>("UpdateConsensusKeyCount")
+                    b.Property<int>("UpdateSecondaryKeyCount")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -540,7 +540,7 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("UnstakeRequestsCount")
                         .HasColumnType("integer");
 
-                    b.Property<int>("UpdateConsensusKeyOpsCount")
+                    b.Property<int>("UpdateSecondaryKeyOpsCount")
                         .HasColumnType("integer");
 
                     b.Property<int>("VdfRevelationOpsCount")
@@ -652,7 +652,7 @@ namespace Tzkt.Data.Migrations
                             TxRollupReturnBondOpsCount = 0,
                             TxRollupSubmitBatchOpsCount = 0,
                             UnstakeRequestsCount = 0,
-                            UpdateConsensusKeyOpsCount = 0,
+                            UpdateSecondaryKeyOpsCount = 0,
                             VdfRevelationOpsCount = 0,
                             VotingEpoch = -1,
                             VotingPeriod = -1
@@ -4000,6 +4000,9 @@ namespace Tzkt.Data.Migrations
                     b.Property<int>("SenderId")
                         .HasColumnType("integer");
 
+                    b.Property<int>("StakerId")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("StakingUpdatesCount")
                         .HasColumnType("integer");
 
@@ -4027,6 +4030,8 @@ namespace Tzkt.Data.Migrations
                     b.HasIndex("OpHash");
 
                     b.HasIndex("SenderId");
+
+                    b.HasIndex("StakerId");
 
                     b.ToTable("StakingOps");
                 });
@@ -5462,7 +5467,7 @@ namespace Tzkt.Data.Migrations
                     b.ToTable("UnstakeRequests");
                 });
 
-            modelBuilder.Entity("Tzkt.Data.Models.UpdateConsensusKeyOperation", b =>
+            modelBuilder.Entity("Tzkt.Data.Models.UpdateSecondaryKeyOperation", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -5489,6 +5494,9 @@ namespace Tzkt.Data.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("GasUsed")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("KeyType")
                         .HasColumnType("integer");
 
                     b.Property<int>("Level")
@@ -5534,7 +5542,7 @@ namespace Tzkt.Data.Migrations
 
                     b.HasIndex("SenderId");
 
-                    b.ToTable("UpdateConsensusKeyOps");
+                    b.ToTable("UpdateSecondaryKeyOps");
                 });
 
             modelBuilder.Entity("Tzkt.Data.Models.VdfRevelationOperation", b =>
