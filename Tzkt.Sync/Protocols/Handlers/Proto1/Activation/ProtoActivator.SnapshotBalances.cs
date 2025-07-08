@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Tzkt.Data;
 using Tzkt.Data.Models;
 
 namespace Tzkt.Sync.Protocols.Proto1
@@ -10,34 +9,21 @@ namespace Tzkt.Sync.Protocols.Proto1
         {
             Db.SnapshotBalances.AddRange(accounts
                 .Where(x => x.Staked)
-                .Select(x =>
+                .Select(x => new SnapshotBalance
                 {
-                    var ownStakedBalance = 0L;
-                    if (x is Data.Models.Delegate baker)
-                    {
-                        ownStakedBalance = baker.OwnStakedBalance;
-                    }
-                    else if (x is User user && user.StakedPseudotokens != null)
-                    {
-                        baker = Cache.Accounts.GetDelegate(user.DelegateId!.Value);
-                        ownStakedBalance = (long)(baker.ExternalStakedBalance * user.StakedPseudotokens / baker.IssuedPseudotokens!);
-                    }
+                    Level = 1,
+                    BakerId = x.DelegateId ?? x.Id,
+                    AccountId = x.Id,
 
-                    return new SnapshotBalance
-                    {
-                        Id = 0,
-                        Level = 1,
-                        AccountId = x.Id,
-                        BakerId = x.DelegateId ?? x.Id,
+                    OwnDelegatedBalance = x.Balance - ((x as Data.Models.Delegate)?.OwnStakedBalance ?? 0),
+                    ExternalDelegatedBalance = (x as Data.Models.Delegate)?.DelegatedBalance,
+                    DelegatorsCount = (x as Data.Models.Delegate)?.DelegatorsCount,
 
-                        OwnDelegatedBalance = x.Balance - ((x as Data.Models.Delegate)?.OwnStakedBalance ?? 0),
-                        ExternalDelegatedBalance = (x as Data.Models.Delegate)?.DelegatedBalance ?? 0,
-                        DelegatorsCount = (x as Data.Models.Delegate)?.DelegatorsCount ?? 0,
+                    OwnStakedBalance = (x as Data.Models.Delegate)?.OwnStakedBalance,
+                    ExternalStakedBalance = (x as Data.Models.Delegate)?.ExternalStakedBalance,
+                    StakersCount = (x as Data.Models.Delegate)?.StakersCount,
 
-                        OwnStakedBalance = ownStakedBalance,
-                        ExternalStakedBalance = (x as Data.Models.Delegate)?.ExternalStakedBalance ?? 0,
-                        StakersCount = (x as Data.Models.Delegate)?.StakersCount ?? 0
-                    };
+                    Pseudotokens = (x as Data.Models.Delegate)?.IssuedPseudotokens ?? (x as User)?.StakedPseudotokens
                 }));
         }
 
